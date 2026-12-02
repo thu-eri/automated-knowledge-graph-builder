@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.profiling import DATA_DIR, OUTPUT_DIR, read_table
+from src.data_loader import load_dataset
+from src.profiling import DATA_DIR, OUTPUT_DIR
 
 
 def discover_unique_keys(df: pd.DataFrame) -> list[list[str]]:
@@ -174,15 +175,7 @@ def discover_functional_dependencies(
     return dependencies
 
 def discover_schema(data_dir: Path) -> dict:
-    files = sorted(data_dir.glob("*.csv"))
-
-    if not files:
-        raise FileNotFoundError(f"No CSV files found in {data_dir}")
-
-    tables = {
-        file.stem: read_table(file)
-        for file in files
-    }
+    tables = load_dataset(data_dir)
 
     keys = {
         name: discover_unique_keys(df)

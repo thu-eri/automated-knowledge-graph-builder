@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+from src.data_loader import list_sources, read_source
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -81,13 +82,7 @@ def profile_column(series: pd.Series) -> dict:
 
 
 def read_table(file_path: Path) -> pd.DataFrame:
-    df = pd.read_csv(
-        file_path,
-        dtype="string",
-        keep_default_na=False,
-    )
-
-    return df.replace(r"^\s*$", pd.NA, regex=True)
+    return read_source(file_path)
 
 
 def profile_table(file_path: Path) -> dict:
@@ -113,17 +108,17 @@ def profile_table(file_path: Path) -> dict:
 
 
 def profile_dataset(data_dir: Path) -> dict:
-    files = sorted(data_dir.glob("*.csv"))
-
-    if not files:
-        raise FileNotFoundError(f"No CSV files found in {data_dir}")
-
+    files = list_sources(data_dir)
     tables = [profile_table(file) for file in files]
 
     return {
         "table_count": len(tables),
-        "total_rows": sum(table["row_count"] for table in tables),
-        "total_columns": sum(table["column_count"] for table in tables),
+        "total_rows": sum(
+            table["row_count"] for table in tables
+        ),
+        "total_columns": sum(
+            table["column_count"] for table in tables
+        ),
         "tables": tables,
     }
 
