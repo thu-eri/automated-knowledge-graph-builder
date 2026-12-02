@@ -1,0 +1,5 @@
+asset_id,serial_number,manufacturer,line_id
+R-101,SN-5001,KUKA,LINE-101
+R-102,SN-5002,KUKA,LINE-101
+R-103,SN-5003,ABB,LINE-101
+R-104,SN-5004,ABB,LINE-101

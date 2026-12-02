@@ -1,0 +1,4 @@
+maintenance_id,equipment_number,timestamp,activity
+M-001,R-101,2026-11-26T08:00:00+00:00,Electrode change
+M-002,R-101,2026-11-26T14:00:00+00:00,Inspection
+M-003,RB003,2026-11-26T09:00:00+00:00,Electrode change

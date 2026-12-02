@@ -1,0 +1,4 @@
+defect_id,weld_reference,defect_type,severity,timestamp
+Q-1004,W-1004,Weak Weld,High,2026-11-27T08:25:00+00:00
+Q-1005,W-1005,Weak Weld,High,2026-11-27T08:30:00+00:00
+Q-1021,W-1021,Weak Weld,High,2026-11-27T08:50:00+00:00

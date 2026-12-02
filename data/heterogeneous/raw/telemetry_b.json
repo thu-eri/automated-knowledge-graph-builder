@@ -1,0 +1,240 @@
+[
+  {
+    "event_id": "B-0003",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1003",
+    "time": "27.11.2026 09:10:00 +0100",
+    "signals": {
+      "I_ACT": 8950,
+      "F_ACT": 3000
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0004",
+    "machine": {
+      "EQ_NR": "RB004",
+      "serial": "SN-5004"
+    },
+    "job": "W-1004",
+    "time": "27.11.2026 09:15:00 +0100",
+    "signals": {
+      "I_ACT": 9000,
+      "F_ACT": 3050
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0007",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1007",
+    "time": "27.11.2026 09:30:00 +0100",
+    "signals": {
+      "I_ACT": 8900,
+      "F_ACT": 3050
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0008",
+    "machine": {
+      "EQ_NR": "RB004",
+      "serial": "SN-5004"
+    },
+    "job": "W-1008",
+    "time": "27.11.2026 09:35:00 +0100",
+    "signals": {
+      "I_ACT": 8950,
+      "F_ACT": 3100
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0011",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1011",
+    "time": "27.11.2026 09:50:00 +0100",
+    "signals": {
+      "I_ACT": 8850,
+      "F_ACT": 3100
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0012",
+    "machine": {
+      "EQ_NR": "RB004",
+      "serial": "SN-5004"
+    },
+    "job": "W-1012",
+    "time": "27.11.2026 09:55:00 +0100",
+    "signals": {
+      "I_ACT": 8900,
+      "F_ACT": 3000
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0015",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1015",
+    "time": "27.11.2026 10:10:00 +0100",
+    "signals": {
+      "I_ACT": 8800,
+      "F_ACT": 3000
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0016",
+    "machine": {
+      "EQ_NR": "RB004",
+      "serial": "SN-5004"
+    },
+    "job": "W-1016",
+    "time": "27.11.2026 10:15:00 +0100",
+    "signals": {
+      "I_ACT": 8850,
+      "F_ACT": 3050
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0019",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1019",
+    "time": "27.11.2026 10:30:00 +0100",
+    "signals": {
+      "I_ACT": 7700,
+      "F_ACT": 3050
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0020",
+    "machine": {
+      "EQ_NR": "RB004",
+      "serial": "SN-5004"
+    },
+    "job": "W-1020",
+    "time": "27.11.2026 10:35:00 +0100",
+    "signals": {
+      "I_ACT": 8800,
+      "F_ACT": 3100
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0023",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1023",
+    "time": "27.11.2026 10:50:00 +0100",
+    "signals": {
+      "I_ACT": 8950,
+      "F_ACT": 3100
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0024",
+    "machine": {
+      "EQ_NR": "RB004",
+      "serial": "SN-5004"
+    },
+    "job": "W-1024",
+    "time": "27.11.2026 10:55:00 +0100",
+    "signals": {
+      "I_ACT": null,
+      "F_ACT": 3000
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-0003",
+    "machine": {
+      "EQ_NR": "RB003",
+      "serial": "SN-5003"
+    },
+    "job": "W-1003",
+    "time": "27.11.2026 09:10:00 +0100",
+    "signals": {
+      "I_ACT": 8950,
+      "F_ACT": 3000
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  },
+  {
+    "event_id": "B-9999",
+    "machine": {
+      "EQ_NR": "RB999",
+      "serial": null
+    },
+    "job": "W-9999",
+    "time": "27.11.2026 12:00:00 +0100",
+    "signals": {
+      "I_ACT": 8900,
+      "F_ACT": 3100
+    },
+    "units": {
+      "I_ACT": "A",
+      "F_ACT": "N"
+    }
+  }
+]
