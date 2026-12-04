@@ -1,0 +1,10 @@
+{
+  "triple_count": 109,
+  "warnings": [
+    "Invalid property evidence: hasMaintenanceEvent",
+    "Invalid property evidence: hasRobot",
+    "Duplicate property: Robot.hasGun",
+    "Invalid subclass evidence: MaintenanceEvent -> Robot"
+  ],
+  "unresolved": []
+}

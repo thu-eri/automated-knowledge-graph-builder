@@ -1,0 +1,20 @@
+{
+  "ontology_triples": 109,
+  "knowledge_graph_triples": 536,
+  "added_triples": 427,
+  "warnings": [
+    "Invalid property mapping: Gun.gunId",
+    "Invalid property mapping: Gun.hasGun",
+    "Invalid property mapping: MaintenanceEvent.hasRobot",
+    "Invalid property mapping: Operation.hasOperation",
+    "Invalid property mapping: ProcessMeasurement.hasProcessMeasurement",
+    "Invalid property mapping: ProcessSpecification.parameter",
+    "Invalid property mapping: ProcessSpecification.unit",
+    "Invalid property mapping: ProcessSpecification.min_value",
+    "Invalid property mapping: ProcessSpecification.max_value",
+    "Invalid property mapping: QualityDefect.hasQualityDefect",
+    "Robot.hasLine: 2 values could not be mapped",
+    "Robot.hasOperation: 2 values could not be mapped"
+  ],
+  "unresolved": []
+}

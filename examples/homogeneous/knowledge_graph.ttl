@@ -1,0 +1,658 @@
+@prefix ns1: <https://example.org/ontology/property/Operation/> .
+@prefix ns2: <https://example.org/ontology/property/ProcessMeasurement/> .
+@prefix ns3: <https://example.org/ontology/property/Robot/> .
+@prefix ns4: <https://example.org/ontology/property/MaintenanceEvent/> .
+@prefix ns5: <https://example.org/ontology/property/QualityDefect/> .
+@prefix onto: <https://example.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology/instance/MaintenanceEvent/M-101> a <https://example.org/ontology/class/MaintenanceEvent> ;
+    rdfs:label "M-101" ;
+    ns4:eventType "Electrode Replacement"^^xsd:string ;
+    ns4:timestamp "2026-11-26T08:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/MaintenanceEvent/M-102> a <https://example.org/ontology/class/MaintenanceEvent> ;
+    rdfs:label "M-102" ;
+    ns4:eventType "Electrode Replacement"^^xsd:string ;
+    ns4:timestamp "2026-11-26T08:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1001> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1001" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1002> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1002" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:05:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1003> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1003" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:10:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1004> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1004" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:15:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1005> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1005" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:20:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1006> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1006" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:25:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1007> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1007" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:30:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1008> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1008" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:35:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1009> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1009" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:40:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1010> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1010" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:45:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1011> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1011" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:50:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1012> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1012" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-101> ;
+    ns1:timestamp "2026-11-27T08:55:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1013> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1013" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1014> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1014" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:05:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1015> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1015" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:10:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1016> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1016" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:15:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1017> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1017" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:20:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1018> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1018" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:25:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1019> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1019" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:30:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1020> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1020" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:35:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1021> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1021" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:40:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1022> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1022" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:45:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1023> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1023" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:50:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/Operation/W-1024> a <https://example.org/ontology/class/Operation> ;
+    rdfs:label "W-1024" ;
+    ns1:componentName "Side Panel"^^xsd:string ;
+    ns1:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns1:hasRobot <https://example.org/ontology/instance/Robot/R-102> ;
+    ns1:timestamp "2026-11-27T08:55:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1001-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1001-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.08e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1001-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1001-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.22e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1002-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1002-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.87e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1002-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1002-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.33e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1003-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1003-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.14e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1003-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1003-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.61e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1004-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1004-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 7.71e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1004-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1004-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.25e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1005-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1005-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 7.75e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1005-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1005-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.33e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1006-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1006-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 7.82e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1006-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1006-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.32e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1007-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1007-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.03e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1007-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1007-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.33e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1008-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1008-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.05e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1008-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1008-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.69e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1009-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1009-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.7e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1009-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1009-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.68e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1010-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1010-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.12e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1010-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1010-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.4e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1011-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1011-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.79e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1011-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1011-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.77e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1012-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1012-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.9e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1012-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1012-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.26e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1013-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1013-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.76e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1013-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1013-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.71e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1014-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1014-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.06e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1014-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1014-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.68e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1015-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1015-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.14e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1015-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1015-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.52e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1016-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1016-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.28e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1016-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1016-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.43e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1017-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1017-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.03e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1017-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1017-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.7e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1018-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1018-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.07e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1018-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1018-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.72e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1019-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1019-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 9.05e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1019-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1019-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.62e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1020-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1020-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.73e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1020-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1020-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.34e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1021-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1021-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.87e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1021-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1021-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.25e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1022-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1022-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.84e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1022-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1022-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.26e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1023-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1023-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.87e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1023-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1023-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.58e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1024-C> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1024-C" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> ;
+    ns2:unit "kA"^^xsd:string ;
+    ns2:value 8.92e+00 .
+
+<https://example.org/ontology/instance/ProcessMeasurement/PM-1024-F> a <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:label "PM-1024-F" ;
+    ns2:hasProcessSpecification <https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> ;
+    ns2:unit "kN"^^xsd:string ;
+    ns2:value 3.42e+00 .
+
+<https://example.org/ontology/instance/QualityDefect/Q-1004> a <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:label "Q-1004" ;
+    ns5:defectType "Weak Weld"^^xsd:string ;
+    ns5:severity "High"^^xsd:string ;
+    ns5:timestamp "2026-11-27T08:25:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/QualityDefect/Q-1005> a <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:label "Q-1005" ;
+    ns5:defectType "Weak Weld"^^xsd:string ;
+    ns5:severity "High"^^xsd:string ;
+    ns5:timestamp "2026-11-27T08:30:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/QualityDefect/Q-1021> a <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:label "Q-1021" ;
+    ns5:defectType "Weak Weld"^^xsd:string ;
+    ns5:severity "High"^^xsd:string ;
+    ns5:timestamp "2026-11-27T08:50:00+00:00"^^xsd:dateTime .
+
+onto:model a owl:Ontology .
+
+ns4:eventType a owl:DatatypeProperty ;
+    rdfs:label "eventType" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceEvent> ;
+    rdfs:range xsd:string .
+
+ns4:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceEvent> ;
+    rdfs:range xsd:dateTime .
+
+ns1:componentName a owl:DatatypeProperty ;
+    rdfs:label "componentName" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range xsd:string .
+
+ns1:hasGun a owl:ObjectProperty ;
+    rdfs:label "hasGun" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/Gun> .
+
+ns1:hasProcessMeasurement a owl:ObjectProperty ;
+    rdfs:label "hasProcessMeasurement" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/ProcessMeasurement> .
+
+ns1:hasQualityDefect a owl:ObjectProperty ;
+    rdfs:label "hasQualityDefect" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/QualityDefect> .
+
+ns1:hasRobot a owl:ObjectProperty ;
+    rdfs:label "hasRobot" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/Robot> .
+
+ns1:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range xsd:dateTime .
+
+ns2:hasProcessSpecification a owl:ObjectProperty ;
+    rdfs:label "hasProcessSpecification" ;
+    rdfs:domain <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:range <https://example.org/ontology/class/ProcessSpecification> .
+
+ns2:unit a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    rdfs:domain <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:range xsd:string .
+
+ns2:value a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    rdfs:domain <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:range xsd:double .
+
+ns5:defectType a owl:DatatypeProperty ;
+    rdfs:label "defectType" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range xsd:string .
+
+ns5:severity a owl:DatatypeProperty ;
+    rdfs:label "severity" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range xsd:string .
+
+ns5:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range xsd:dateTime .
+
+ns3:gunId a owl:DatatypeProperty ;
+    rdfs:label "gunId" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range xsd:string .
+
+ns3:hasGun a owl:ObjectProperty ;
+    rdfs:label "hasGun" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range <https://example.org/ontology/class/Gun> .
+
+ns3:hasLine a owl:ObjectProperty ;
+    rdfs:label "hasLine" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range <https://example.org/ontology/class/Line> .
+
+ns3:hasOperation a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range <https://example.org/ontology/class/Operation> .
+
+ns3:lineId a owl:DatatypeProperty ;
+    rdfs:label "lineId" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range xsd:string .
+
+ns3:manufacturer a owl:DatatypeProperty ;
+    rdfs:label "manufacturer" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/class/Line> a owl:Class ;
+    rdfs:label "Line" ;
+    rdfs:comment "A production line associated with robotic equipment." .
+
+<https://example.org/ontology/class/ProcessSpecification> a owl:Class ;
+    rdfs:label "ProcessSpecification" ;
+    rdfs:comment "A specification for a process measurement." .
+
+<https://example.org/ontology/class/MaintenanceEvent> a owl:Class ;
+    rdfs:label "MaintenanceEvent" ;
+    rdfs:comment "A maintenance event associated with a robotic equipment unit." .
+
+<https://example.org/ontology/class/Gun> a owl:Class ;
+    rdfs:label "Gun" ;
+    rdfs:comment "A robotic gun unit in the system." .
+
+<https://example.org/ontology/class/QualityDefect> a owl:Class ;
+    rdfs:label "QualityDefect" ;
+    rdfs:comment "A quality defect detected during an operation." ;
+    rdfs:subClassOf <https://example.org/ontology/class/Operation> .
+
+<https://example.org/ontology/class/Robot> a owl:Class ;
+    rdfs:label "Robot" ;
+    rdfs:comment "A robotic equipment unit in the system." .
+
+<https://example.org/ontology/instance/Robot/R-101> a <https://example.org/ontology/class/Robot> ;
+    rdfs:label "R-101" ;
+    ns3:gunId "G-101"^^xsd:string ;
+    ns3:hasGun <https://example.org/ontology/instance/Gun/G-101> ;
+    ns3:lineId "LINE-101"^^xsd:string ;
+    ns3:manufacturer "KUKA"^^xsd:string .
+
+<https://example.org/ontology/instance/Robot/R-102> a <https://example.org/ontology/class/Robot> ;
+    rdfs:label "R-102" ;
+    ns3:gunId "G-102"^^xsd:string ;
+    ns3:hasGun <https://example.org/ontology/instance/Gun/G-102> ;
+    ns3:lineId "LINE-101"^^xsd:string ;
+    ns3:manufacturer "ABB"^^xsd:string .
+
+<https://example.org/ontology/instance/Gun/G-101> a <https://example.org/ontology/class/Gun> ;
+    rdfs:label "G-101" .
+
+<https://example.org/ontology/instance/Gun/G-102> a <https://example.org/ontology/class/Gun> ;
+    rdfs:label "G-102" .
+
+<https://example.org/ontology/instance/ProcessSpecification/PS-CURRENT> a <https://example.org/ontology/class/ProcessSpecification> ;
+    rdfs:label "PS-CURRENT" .
+
+<https://example.org/ontology/instance/ProcessSpecification/PS-FORCE> a <https://example.org/ontology/class/ProcessSpecification> ;
+    rdfs:label "PS-FORCE" .
+
+<https://example.org/ontology/class/Operation> a owl:Class ;
+    rdfs:label "Operation" ;
+    rdfs:comment "An operation performed by a robotic equipment unit." ;
+    rdfs:subClassOf <https://example.org/ontology/class/Gun>,
+        <https://example.org/ontology/class/Robot> .
+
+<https://example.org/ontology/class/ProcessMeasurement> a owl:Class ;
+    rdfs:label "ProcessMeasurement" ;
+    rdfs:comment "A measurement taken during an operation." ;
+    rdfs:subClassOf <https://example.org/ontology/class/Operation> .
+

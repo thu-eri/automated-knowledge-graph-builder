@@ -1,0 +1,143 @@
+@prefix onto: <https://example.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+onto:model a owl:Ontology .
+
+<https://example.org/ontology/property/MaintenanceEvent/eventType> a owl:DatatypeProperty ;
+    rdfs:label "eventType" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceEvent> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/MaintenanceEvent/timestamp> a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceEvent> ;
+    rdfs:range xsd:dateTime .
+
+<https://example.org/ontology/property/Operation/componentName> a owl:DatatypeProperty ;
+    rdfs:label "componentName" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/Operation/hasGun> a owl:ObjectProperty ;
+    rdfs:label "hasGun" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/Gun> .
+
+<https://example.org/ontology/property/Operation/hasProcessMeasurement> a owl:ObjectProperty ;
+    rdfs:label "hasProcessMeasurement" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/ProcessMeasurement> .
+
+<https://example.org/ontology/property/Operation/hasQualityDefect> a owl:ObjectProperty ;
+    rdfs:label "hasQualityDefect" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/QualityDefect> .
+
+<https://example.org/ontology/property/Operation/hasRobot> a owl:ObjectProperty ;
+    rdfs:label "hasRobot" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range <https://example.org/ontology/class/Robot> .
+
+<https://example.org/ontology/property/Operation/timestamp> a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/Operation> ;
+    rdfs:range xsd:dateTime .
+
+<https://example.org/ontology/property/ProcessMeasurement/hasProcessSpecification> a owl:ObjectProperty ;
+    rdfs:label "hasProcessSpecification" ;
+    rdfs:domain <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:range <https://example.org/ontology/class/ProcessSpecification> .
+
+<https://example.org/ontology/property/ProcessMeasurement/unit> a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    rdfs:domain <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/ProcessMeasurement/value> a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    rdfs:domain <https://example.org/ontology/class/ProcessMeasurement> ;
+    rdfs:range xsd:double .
+
+<https://example.org/ontology/property/QualityDefect/defectType> a owl:DatatypeProperty ;
+    rdfs:label "defectType" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/QualityDefect/severity> a owl:DatatypeProperty ;
+    rdfs:label "severity" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/QualityDefect/timestamp> a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range xsd:dateTime .
+
+<https://example.org/ontology/property/Robot/gunId> a owl:DatatypeProperty ;
+    rdfs:label "gunId" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/Robot/hasGun> a owl:ObjectProperty ;
+    rdfs:label "hasGun" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range <https://example.org/ontology/class/Gun> .
+
+<https://example.org/ontology/property/Robot/hasLine> a owl:ObjectProperty ;
+    rdfs:label "hasLine" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range <https://example.org/ontology/class/Line> .
+
+<https://example.org/ontology/property/Robot/hasOperation> a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range <https://example.org/ontology/class/Operation> .
+
+<https://example.org/ontology/property/Robot/lineId> a owl:DatatypeProperty ;
+    rdfs:label "lineId" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/Robot/manufacturer> a owl:DatatypeProperty ;
+    rdfs:label "manufacturer" ;
+    rdfs:domain <https://example.org/ontology/class/Robot> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/class/Line> a owl:Class ;
+    rdfs:label "Line" ;
+    rdfs:comment "A production line associated with robotic equipment." .
+
+<https://example.org/ontology/class/ProcessSpecification> a owl:Class ;
+    rdfs:label "ProcessSpecification" ;
+    rdfs:comment "A specification for a process measurement." .
+
+<https://example.org/ontology/class/MaintenanceEvent> a owl:Class ;
+    rdfs:label "MaintenanceEvent" ;
+    rdfs:comment "A maintenance event associated with a robotic equipment unit." .
+
+<https://example.org/ontology/class/Gun> a owl:Class ;
+    rdfs:label "Gun" ;
+    rdfs:comment "A robotic gun unit in the system." .
+
+<https://example.org/ontology/class/ProcessMeasurement> a owl:Class ;
+    rdfs:label "ProcessMeasurement" ;
+    rdfs:comment "A measurement taken during an operation." ;
+    rdfs:subClassOf <https://example.org/ontology/class/Operation> .
+
+<https://example.org/ontology/class/QualityDefect> a owl:Class ;
+    rdfs:label "QualityDefect" ;
+    rdfs:comment "A quality defect detected during an operation." ;
+    rdfs:subClassOf <https://example.org/ontology/class/Operation> .
+
+<https://example.org/ontology/class/Robot> a owl:Class ;
+    rdfs:label "Robot" ;
+    rdfs:comment "A robotic equipment unit in the system." .
+
+<https://example.org/ontology/class/Operation> a owl:Class ;
+    rdfs:label "Operation" ;
+    rdfs:comment "An operation performed by a robotic equipment unit." ;
+    rdfs:subClassOf <https://example.org/ontology/class/Gun>,
+        <https://example.org/ontology/class/Robot> .
+

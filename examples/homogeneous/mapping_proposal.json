@@ -1,0 +1,179 @@
+{
+  "mappings": [
+    {
+      "class_name": "Gun",
+      "table": "equipment",
+      "key": "gun_id",
+      "attributes": [
+        {
+          "property_name": "gunId",
+          "column": "gun_id"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasGun",
+          "column": "robot_id"
+        }
+      ]
+    },
+    {
+      "class_name": "MaintenanceEvent",
+      "table": "maintenance",
+      "key": "maintenance_id",
+      "attributes": [
+        {
+          "property_name": "eventType",
+          "column": "event_type"
+        },
+        {
+          "property_name": "timestamp",
+          "column": "timestamp"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasRobot",
+          "column": "equipment_number"
+        }
+      ]
+    },
+    {
+      "class_name": "Operation",
+      "table": "operations",
+      "key": "operation_id",
+      "attributes": [
+        {
+          "property_name": "componentName",
+          "column": "component_name"
+        },
+        {
+          "property_name": "timestamp",
+          "column": "timestamp"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasGun",
+          "column": "gun_id"
+        },
+        {
+          "property_name": "hasRobot",
+          "column": "robot_id"
+        },
+        {
+          "property_name": "hasOperation",
+          "column": "component_id"
+        }
+      ]
+    },
+    {
+      "class_name": "ProcessMeasurement",
+      "table": "process_measurements",
+      "key": "measurement_id",
+      "attributes": [
+        {
+          "property_name": "unit",
+          "column": "unit"
+        },
+        {
+          "property_name": "value",
+          "column": "value"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasProcessMeasurement",
+          "column": "operation_id"
+        },
+        {
+          "property_name": "hasProcessSpecification",
+          "column": "spec_id"
+        }
+      ]
+    },
+    {
+      "class_name": "ProcessSpecification",
+      "table": "process_specifications",
+      "key": "spec_id",
+      "attributes": [
+        {
+          "property_name": "parameter",
+          "column": "parameter"
+        },
+        {
+          "property_name": "unit",
+          "column": "unit"
+        },
+        {
+          "property_name": "min_value",
+          "column": "min_value"
+        },
+        {
+          "property_name": "max_value",
+          "column": "max_value"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "class_name": "QualityDefect",
+      "table": "quality_defects",
+      "key": "defect_id",
+      "attributes": [
+        {
+          "property_name": "defectType",
+          "column": "defect_type"
+        },
+        {
+          "property_name": "severity",
+          "column": "severity"
+        },
+        {
+          "property_name": "timestamp",
+          "column": "timestamp"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasQualityDefect",
+          "column": "weld_reference"
+        }
+      ]
+    },
+    {
+      "class_name": "Robot",
+      "table": "equipment",
+      "key": "robot_id",
+      "attributes": [
+        {
+          "property_name": "gunId",
+          "column": "gun_id"
+        },
+        {
+          "property_name": "lineId",
+          "column": "line_id"
+        },
+        {
+          "property_name": "manufacturer",
+          "column": "manufacturer"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasGun",
+          "column": "gun_id"
+        },
+        {
+          "property_name": "hasLine",
+          "column": "line_id"
+        },
+        {
+          "property_name": "hasOperation",
+          "column": "robot_id"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

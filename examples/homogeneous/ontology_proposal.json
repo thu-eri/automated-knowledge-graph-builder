@@ -1,0 +1,568 @@
+{
+  "classes": [
+    {
+      "rationale": "Represents robotic equipment in the system.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "robot_id",
+            "manufacturer",
+            "line_id",
+            "gun_id"
+          ],
+          "observation": "robot_id is a unique identifier for each robot."
+        }
+      ],
+      "name": "Robot",
+      "description": "A robotic equipment unit in the system."
+    },
+    {
+      "rationale": "Represents maintenance events for robotic equipment.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "maintenance_id",
+            "equipment_number",
+            "event_type",
+            "timestamp"
+          ],
+          "observation": "equipment_number is a unique identifier for each maintenance event."
+        }
+      ],
+      "name": "MaintenanceEvent",
+      "description": "A maintenance event associated with a robotic equipment unit."
+    },
+    {
+      "rationale": "Represents operations performed by robotic equipment.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "operation_id",
+            "robot_id",
+            "gun_id",
+            "component_id",
+            "component_name",
+            "timestamp"
+          ],
+          "observation": "operation_id is a unique identifier for each operation."
+        }
+      ],
+      "name": "Operation",
+      "description": "An operation performed by a robotic equipment unit."
+    },
+    {
+      "rationale": "Represents process measurements taken during operations.",
+      "evidence": [
+        {
+          "table": "process_measurements",
+          "columns": [
+            "measurement_id",
+            "operation_id",
+            "spec_id",
+            "parameter",
+            "value",
+            "unit"
+          ],
+          "observation": "measurement_id is a unique identifier for each measurement."
+        }
+      ],
+      "name": "ProcessMeasurement",
+      "description": "A measurement taken during an operation."
+    },
+    {
+      "rationale": "Represents process specifications for measurements.",
+      "evidence": [
+        {
+          "table": "process_specifications",
+          "columns": [
+            "spec_id",
+            "parameter",
+            "min_value",
+            "max_value",
+            "unit"
+          ],
+          "observation": "spec_id is a unique identifier for each specification."
+        }
+      ],
+      "name": "ProcessSpecification",
+      "description": "A specification for a process measurement."
+    },
+    {
+      "rationale": "Represents quality defects detected during operations.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "defect_id",
+            "weld_reference",
+            "defect_type",
+            "severity",
+            "timestamp"
+          ],
+          "observation": "defect_id is a unique identifier for each defect."
+        }
+      ],
+      "name": "QualityDefect",
+      "description": "A quality defect detected during an operation."
+    },
+    {
+      "rationale": "Represents the line associated with robotic equipment.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "line_id"
+          ],
+          "observation": "line_id is a unique identifier for each line."
+        }
+      ],
+      "name": "Line",
+      "description": "A production line associated with robotic equipment."
+    },
+    {
+      "rationale": "Represents the gun associated with robotic equipment.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "gun_id"
+          ],
+          "observation": "gun_id is a unique identifier for each gun."
+        }
+      ],
+      "name": "Gun",
+      "description": "A robotic gun unit in the system."
+    }
+  ],
+  "object_properties": [
+    {
+      "rationale": "Links a robot to its maintenance event.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "equipment_number",
+            "robot_id"
+          ],
+          "observation": "equipment_number is a foreign key to robot_id."
+        }
+      ],
+      "name": "hasMaintenanceEvent",
+      "domain": "Robot",
+      "range": "MaintenanceEvent"
+    },
+    {
+      "rationale": "Links a robot to an operation.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "robot_id"
+          ],
+          "observation": "robot_id is a foreign key to the robot."
+        }
+      ],
+      "name": "hasOperation",
+      "domain": "Robot",
+      "range": "Operation"
+    },
+    {
+      "rationale": "Links a robot to a gun.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "robot_id",
+            "gun_id"
+          ],
+          "observation": "gun_id is a foreign key to the robot."
+        }
+      ],
+      "name": "hasGun",
+      "domain": "Robot",
+      "range": "Gun"
+    },
+    {
+      "rationale": "Links a maintenance event to a robot.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "equipment_number",
+            "robot_id"
+          ],
+          "observation": "equipment_number is a foreign key to robot_id."
+        }
+      ],
+      "name": "hasRobot",
+      "domain": "MaintenanceEvent",
+      "range": "Robot"
+    },
+    {
+      "rationale": "Links an operation to a robot.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "robot_id"
+          ],
+          "observation": "robot_id is a foreign key to the robot."
+        }
+      ],
+      "name": "hasRobot",
+      "domain": "Operation",
+      "range": "Robot"
+    },
+    {
+      "rationale": "Links an operation to a gun.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "gun_id"
+          ],
+          "observation": "gun_id is a foreign key to the gun."
+        }
+      ],
+      "name": "hasGun",
+      "domain": "Operation",
+      "range": "Gun"
+    },
+    {
+      "rationale": "Links a process measurement to an operation.",
+      "evidence": [
+        {
+          "table": "process_measurements",
+          "columns": [
+            "operation_id"
+          ],
+          "observation": "operation_id is a foreign key to the operation."
+        }
+      ],
+      "name": "hasProcessMeasurement",
+      "domain": "Operation",
+      "range": "ProcessMeasurement"
+    },
+    {
+      "rationale": "Links a process measurement to a process specification.",
+      "evidence": [
+        {
+          "table": "process_measurements",
+          "columns": [
+            "spec_id"
+          ],
+          "observation": "spec_id is a foreign key to the process specification."
+        }
+      ],
+      "name": "hasProcessSpecification",
+      "domain": "ProcessMeasurement",
+      "range": "ProcessSpecification"
+    },
+    {
+      "rationale": "Links a quality defect to an operation.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "weld_reference"
+          ],
+          "observation": "weld_reference is a foreign key to the operation."
+        }
+      ],
+      "name": "hasQualityDefect",
+      "domain": "Operation",
+      "range": "QualityDefect"
+    },
+    {
+      "rationale": "Links a robot to a line.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "line_id",
+            "robot_id"
+          ],
+          "observation": "line_id is a foreign key to the line."
+        }
+      ],
+      "name": "hasLine",
+      "domain": "Robot",
+      "range": "Line"
+    },
+    {
+      "rationale": "Links a robot to a gun.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "robot_id",
+            "gun_id"
+          ],
+          "observation": "gun_id is a foreign key to the gun."
+        }
+      ],
+      "name": "hasGun",
+      "domain": "Robot",
+      "range": "Gun"
+    }
+  ],
+  "datatype_properties": [
+    {
+      "rationale": "Stores the manufacturer of a robot.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "manufacturer"
+          ],
+          "observation": "manufacturer is a descriptive attribute of a robot."
+        }
+      ],
+      "name": "manufacturer",
+      "domain": "Robot",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the line associated with a robot.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "line_id"
+          ],
+          "observation": "line_id is a descriptive attribute of a robot."
+        }
+      ],
+      "name": "lineId",
+      "domain": "Robot",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the gun associated with a robot.",
+      "evidence": [
+        {
+          "table": "equipment",
+          "columns": [
+            "gun_id"
+          ],
+          "observation": "gun_id is a descriptive attribute of a robot."
+        }
+      ],
+      "name": "gunId",
+      "domain": "Robot",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the event type of a maintenance event.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "event_type"
+          ],
+          "observation": "event_type is a descriptive attribute of a maintenance event."
+        }
+      ],
+      "name": "eventType",
+      "domain": "MaintenanceEvent",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the timestamp of a maintenance event.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "timestamp"
+          ],
+          "observation": "timestamp is a descriptive attribute of a maintenance event."
+        }
+      ],
+      "name": "timestamp",
+      "domain": "MaintenanceEvent",
+      "datatype": "xsd:dateTime"
+    },
+    {
+      "rationale": "Stores the component name of an operation.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "component_name"
+          ],
+          "observation": "component_name is a descriptive attribute of an operation."
+        }
+      ],
+      "name": "componentName",
+      "domain": "Operation",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the timestamp of an operation.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "timestamp"
+          ],
+          "observation": "timestamp is a descriptive attribute of an operation."
+        }
+      ],
+      "name": "timestamp",
+      "domain": "Operation",
+      "datatype": "xsd:dateTime"
+    },
+    {
+      "rationale": "Stores the value of a process measurement.",
+      "evidence": [
+        {
+          "table": "process_measurements",
+          "columns": [
+            "value"
+          ],
+          "observation": "value is a descriptive attribute of a process measurement."
+        }
+      ],
+      "name": "value",
+      "domain": "ProcessMeasurement",
+      "datatype": "xsd:double"
+    },
+    {
+      "rationale": "Stores the unit of a process measurement.",
+      "evidence": [
+        {
+          "table": "process_measurements",
+          "columns": [
+            "unit"
+          ],
+          "observation": "unit is a descriptive attribute of a process measurement."
+        }
+      ],
+      "name": "unit",
+      "domain": "ProcessMeasurement",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the defect type of a quality defect.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "defect_type"
+          ],
+          "observation": "defect_type is a descriptive attribute of a quality defect."
+        }
+      ],
+      "name": "defectType",
+      "domain": "QualityDefect",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the severity of a quality defect.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "severity"
+          ],
+          "observation": "severity is a descriptive attribute of a quality defect."
+        }
+      ],
+      "name": "severity",
+      "domain": "QualityDefect",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the timestamp of a quality defect.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "timestamp"
+          ],
+          "observation": "timestamp is a descriptive attribute of a quality defect."
+        }
+      ],
+      "name": "timestamp",
+      "domain": "QualityDefect",
+      "datatype": "xsd:dateTime"
+    }
+  ],
+  "subclass_relations": [
+    {
+      "rationale": "A maintenance event is associated with a robot.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "equipment_number",
+            "robot_id"
+          ],
+          "observation": "equipment_number is a foreign key to robot_id."
+        }
+      ],
+      "child": "MaintenanceEvent",
+      "parent": "Robot"
+    },
+    {
+      "rationale": "An operation is associated with a robot.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "robot_id"
+          ],
+          "observation": "robot_id is a foreign key to the robot."
+        }
+      ],
+      "child": "Operation",
+      "parent": "Robot"
+    },
+    {
+      "rationale": "An operation is associated with a gun.",
+      "evidence": [
+        {
+          "table": "operations",
+          "columns": [
+            "gun_id"
+          ],
+          "observation": "gun_id is a foreign key to the gun."
+        }
+      ],
+      "child": "Operation",
+      "parent": "Gun"
+    },
+    {
+      "rationale": "A process measurement is associated with an operation.",
+      "evidence": [
+        {
+          "table": "process_measurements",
+          "columns": [
+            "operation_id"
+          ],
+          "observation": "operation_id is a foreign key to the operation."
+        }
+      ],
+      "child": "ProcessMeasurement",
+      "parent": "Operation"
+    },
+    {
+      "rationale": "A quality defect is associated with an operation.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "weld_reference"
+          ],
+          "observation": "weld_reference is a foreign key to the operation."
+        }
+      ],
+      "child": "QualityDefect",
+      "parent": "Operation"
+    }
+  ],
+  "unresolved": []
+}

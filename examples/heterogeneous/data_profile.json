@@ -1,0 +1,623 @@
+{
+  "table_count": 7,
+  "total_rows": 61,
+  "total_columns": 35,
+  "tables": [
+    {
+      "table_name": "asset_registry",
+      "source_file": "asset_registry.csv",
+      "row_count": 4,
+      "column_count": 4,
+      "candidate_keys": [
+        "asset_id",
+        "serial_number"
+      ],
+      "columns": [
+        {
+          "column_name": "asset_id",
+          "data_type": "string",
+          "row_count": 4,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 4,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "R-101",
+            "R-102",
+            "R-103",
+            "R-104"
+          ]
+        },
+        {
+          "column_name": "serial_number",
+          "data_type": "string",
+          "row_count": 4,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 4,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "SN-5001",
+            "SN-5002",
+            "SN-5003",
+            "SN-5004"
+          ]
+        },
+        {
+          "column_name": "manufacturer",
+          "data_type": "string",
+          "row_count": 4,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 0.5,
+          "is_candidate_key": false,
+          "sample_values": [
+            "KUKA",
+            "ABB"
+          ]
+        },
+        {
+          "column_name": "line_id",
+          "data_type": "string",
+          "row_count": 4,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1,
+          "uniqueness_ratio": 0.25,
+          "is_candidate_key": false,
+          "sample_values": [
+            "LINE-101"
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "maintenance",
+      "source_file": "maintenance.csv",
+      "row_count": 3,
+      "column_count": 4,
+      "candidate_keys": [
+        "maintenance_id",
+        "timestamp"
+      ],
+      "columns": [
+        {
+          "column_name": "maintenance_id",
+          "data_type": "string",
+          "row_count": 3,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "M-001",
+            "M-002",
+            "M-003"
+          ]
+        },
+        {
+          "column_name": "equipment_number",
+          "data_type": "string",
+          "row_count": 3,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 0.6667,
+          "is_candidate_key": false,
+          "sample_values": [
+            "R-101",
+            "RB003"
+          ]
+        },
+        {
+          "column_name": "timestamp",
+          "data_type": "datetime",
+          "row_count": 3,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "2026-11-26T08:00:00+00:00",
+            "2026-11-26T14:00:00+00:00",
+            "2026-11-26T09:00:00+00:00"
+          ]
+        },
+        {
+          "column_name": "activity",
+          "data_type": "string",
+          "row_count": 3,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 0.6667,
+          "is_candidate_key": false,
+          "sample_values": [
+            "Electrode change",
+            "Inspection"
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "mes_operations",
+      "source_file": "mes_operations.csv",
+      "row_count": 24,
+      "column_count": 4,
+      "candidate_keys": [
+        "operation_id",
+        "component_id",
+        "started_at"
+      ],
+      "columns": [
+        {
+          "column_name": "operation_id",
+          "data_type": "string",
+          "row_count": 24,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 24,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "W-1001",
+            "W-1002",
+            "W-1003",
+            "W-1004",
+            "W-1005"
+          ]
+        },
+        {
+          "column_name": "asset_id",
+          "data_type": "string",
+          "row_count": 24,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 4,
+          "uniqueness_ratio": 0.1667,
+          "is_candidate_key": false,
+          "sample_values": [
+            "R-101",
+            "R-102",
+            "R-103",
+            "R-104"
+          ]
+        },
+        {
+          "column_name": "component_id",
+          "data_type": "string",
+          "row_count": 24,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 24,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "C-2001",
+            "C-2002",
+            "C-2003",
+            "C-2004",
+            "C-2005"
+          ]
+        },
+        {
+          "column_name": "started_at",
+          "data_type": "datetime",
+          "row_count": 24,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 24,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "2026-11-27T08:00:00+00:00",
+            "2026-11-27T08:05:00+00:00",
+            "2026-11-27T08:10:00+00:00",
+            "2026-11-27T08:15:00+00:00",
+            "2026-11-27T08:20:00+00:00"
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "process_specifications",
+      "source_file": "process_specifications.csv",
+      "row_count": 2,
+      "column_count": 5,
+      "candidate_keys": [
+        "spec_id",
+        "parameter",
+        "min_value",
+        "max_value",
+        "unit"
+      ],
+      "columns": [
+        {
+          "column_name": "spec_id",
+          "data_type": "string",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "S-001",
+            "S-002"
+          ]
+        },
+        {
+          "column_name": "parameter",
+          "data_type": "string",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "Welding current",
+            "Electrode force"
+          ]
+        },
+        {
+          "column_name": "min_value",
+          "data_type": "float",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "8.5",
+            "2.8"
+          ]
+        },
+        {
+          "column_name": "max_value",
+          "data_type": "float",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "9.5",
+            "3.5"
+          ]
+        },
+        {
+          "column_name": "unit",
+          "data_type": "string",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "kA",
+            "kN"
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "quality_defects",
+      "source_file": "quality_defects.csv",
+      "row_count": 2,
+      "column_count": 3,
+      "candidate_keys": [
+        "defect_id",
+        "weld_reference"
+      ],
+      "columns": [
+        {
+          "column_name": "defect_id",
+          "data_type": "string",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "Q-0017",
+            "Q-0019"
+          ]
+        },
+        {
+          "column_name": "weld_reference",
+          "data_type": "string",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "W-1017",
+            "W-1019"
+          ]
+        },
+        {
+          "column_name": "defect_type",
+          "data_type": "string",
+          "row_count": 2,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1,
+          "uniqueness_ratio": 0.5,
+          "is_candidate_key": false,
+          "sample_values": [
+            "Weak Weld"
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "telemetry_a",
+      "source_file": "telemetry_a.csv",
+      "row_count": 12,
+      "column_count": 6,
+      "candidate_keys": [
+        "measurement_id",
+        "operation_ref",
+        "timestamp"
+      ],
+      "columns": [
+        {
+          "column_name": "measurement_id",
+          "data_type": "string",
+          "row_count": 12,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 12,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "A-0001",
+            "A-0002",
+            "A-0005",
+            "A-0006",
+            "A-0009"
+          ]
+        },
+        {
+          "column_name": "robot_id",
+          "data_type": "string",
+          "row_count": 12,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 2,
+          "uniqueness_ratio": 0.1667,
+          "is_candidate_key": false,
+          "sample_values": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "column_name": "operation_ref",
+          "data_type": "string",
+          "row_count": 12,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 12,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "W-1001",
+            "W-1002",
+            "W-1005",
+            "W-1006",
+            "W-1009"
+          ]
+        },
+        {
+          "column_name": "timestamp",
+          "data_type": "datetime",
+          "row_count": 12,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 12,
+          "uniqueness_ratio": 1.0,
+          "is_candidate_key": true,
+          "sample_values": [
+            "2026-11-27T08:00:00+00:00",
+            "2026-11-27T08:05:00+00:00",
+            "2026-11-27T08:20:00+00:00",
+            "2026-11-27T08:25:00+00:00",
+            "2026-11-27T08:40:00+00:00"
+          ]
+        },
+        {
+          "column_name": "current_ka",
+          "data_type": "float",
+          "row_count": 12,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 6,
+          "uniqueness_ratio": 0.5,
+          "is_candidate_key": false,
+          "sample_values": [
+            "8.850",
+            "8.900",
+            "8.800",
+            "9.000",
+            "8.950"
+          ]
+        },
+        {
+          "column_name": "force_kn",
+          "data_type": "float",
+          "row_count": 12,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3,
+          "uniqueness_ratio": 0.25,
+          "is_candidate_key": false,
+          "sample_values": [
+            "3.050",
+            "3.100",
+            "3.000"
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "telemetry_b",
+      "source_file": "telemetry_b.json",
+      "row_count": 14,
+      "column_count": 9,
+      "candidate_keys": [],
+      "columns": [
+        {
+          "column_name": "event_id",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 13,
+          "uniqueness_ratio": 0.9286,
+          "is_candidate_key": false,
+          "sample_values": [
+            "B-0003",
+            "B-0004",
+            "B-0007",
+            "B-0008",
+            "B-0011"
+          ]
+        },
+        {
+          "column_name": "machine.EQ_NR",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3,
+          "uniqueness_ratio": 0.2143,
+          "is_candidate_key": false,
+          "sample_values": [
+            "RB003",
+            "RB004",
+            "RB999"
+          ]
+        },
+        {
+          "column_name": "machine.serial",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 1,
+          "null_ratio": 0.0714,
+          "unique_count": 2,
+          "uniqueness_ratio": 0.1538,
+          "is_candidate_key": false,
+          "sample_values": [
+            "SN-5003",
+            "SN-5004"
+          ]
+        },
+        {
+          "column_name": "job",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 13,
+          "uniqueness_ratio": 0.9286,
+          "is_candidate_key": false,
+          "sample_values": [
+            "W-1003",
+            "W-1004",
+            "W-1007",
+            "W-1008",
+            "W-1011"
+          ]
+        },
+        {
+          "column_name": "time",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 13,
+          "uniqueness_ratio": 0.9286,
+          "is_candidate_key": false,
+          "sample_values": [
+            "27.11.2026 09:10:00 +0100",
+            "27.11.2026 09:15:00 +0100",
+            "27.11.2026 09:30:00 +0100",
+            "27.11.2026 09:35:00 +0100",
+            "27.11.2026 09:50:00 +0100"
+          ]
+        },
+        {
+          "column_name": "signals.I_ACT",
+          "data_type": "integer",
+          "row_count": 14,
+          "null_count": 1,
+          "null_ratio": 0.0714,
+          "unique_count": 6,
+          "uniqueness_ratio": 0.4615,
+          "is_candidate_key": false,
+          "sample_values": [
+            "8950",
+            "9000",
+            "8900",
+            "8850",
+            "8800"
+          ]
+        },
+        {
+          "column_name": "signals.F_ACT",
+          "data_type": "integer",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 3,
+          "uniqueness_ratio": 0.2143,
+          "is_candidate_key": false,
+          "sample_values": [
+            "3000",
+            "3050",
+            "3100"
+          ]
+        },
+        {
+          "column_name": "units.I_ACT",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1,
+          "uniqueness_ratio": 0.0714,
+          "is_candidate_key": false,
+          "sample_values": [
+            "A"
+          ]
+        },
+        {
+          "column_name": "units.F_ACT",
+          "data_type": "string",
+          "row_count": 14,
+          "null_count": 0,
+          "null_ratio": 0.0,
+          "unique_count": 1,
+          "uniqueness_ratio": 0.0714,
+          "is_candidate_key": false,
+          "sample_values": [
+            "N"
+          ]
+        }
+      ]
+    }
+  ]
+}

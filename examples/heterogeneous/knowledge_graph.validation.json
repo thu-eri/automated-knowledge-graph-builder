@@ -1,0 +1,15 @@
+{
+  "ontology_triples": 93,
+  "knowledge_graph_triples": 293,
+  "added_triples": 200,
+  "warnings": [
+    "Invalid identity key: MachineTelemetry.event_id",
+    "MaintenanceActivity.hasAsset: 1 values could not be mapped",
+    "Invalid property mapping: ProcessSpecification.parameter",
+    "Invalid property mapping: ProcessSpecification.minValue",
+    "Invalid property mapping: ProcessSpecification.maxValue",
+    "Invalid property mapping: ProcessSpecification.unit",
+    "Invalid property mapping: QualityDefect.defectType"
+  ],
+  "unresolved": []
+}

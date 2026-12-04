@@ -1,0 +1,376 @@
+@prefix ns1: <https://example.org/ontology/property/RobotTelemetry/> .
+@prefix ns2: <https://example.org/ontology/property/ManufacturingOperation/> .
+@prefix ns3: <https://example.org/ontology/property/Asset/> .
+@prefix ns4: <https://example.org/ontology/property/MaintenanceActivity/> .
+@prefix ns5: <https://example.org/ontology/property/QualityDefect/> .
+@prefix onto: <https://example.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology/class/AssetSpecification> a owl:Class ;
+    rdfs:label "AssetSpecification" ;
+    rdfs:comment "Relationship between assets and their specifications." .
+
+<https://example.org/ontology/instance/MaintenanceActivity/M-001> a <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:label "M-001" ;
+    ns4:activity "Electrode change"^^xsd:string ;
+    ns4:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns4:timestamp "2026-11-26T08:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/MaintenanceActivity/M-002> a <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:label "M-002" ;
+    ns4:activity "Inspection"^^xsd:string ;
+    ns4:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns4:timestamp "2026-11-26T14:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/MaintenanceActivity/M-003> a <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:label "M-003" ;
+    ns4:activity "Electrode change"^^xsd:string ;
+    ns4:timestamp "2026-11-26T09:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1003> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1003" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-103> ;
+    ns2:startedAt "2026-11-27T08:10:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1004> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1004" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-104> ;
+    ns2:startedAt "2026-11-27T08:15:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1007> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1007" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-103> ;
+    ns2:startedAt "2026-11-27T08:30:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1008> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1008" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-104> ;
+    ns2:startedAt "2026-11-27T08:35:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1011> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1011" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-103> ;
+    ns2:startedAt "2026-11-27T08:50:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1012> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1012" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-104> ;
+    ns2:startedAt "2026-11-27T08:55:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1015> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1015" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-103> ;
+    ns2:startedAt "2026-11-27T09:10:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1016> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1016" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-104> ;
+    ns2:startedAt "2026-11-27T09:15:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1020> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1020" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-104> ;
+    ns2:startedAt "2026-11-27T09:35:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1023> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1023" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-103> ;
+    ns2:startedAt "2026-11-27T09:50:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1024> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1024" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-104> ;
+    ns2:startedAt "2026-11-27T09:55:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ProcessSpecification/S-001> a <https://example.org/ontology/class/ProcessSpecification> ;
+    rdfs:label "S-001" .
+
+<https://example.org/ontology/instance/ProcessSpecification/S-002> a <https://example.org/ontology/class/ProcessSpecification> ;
+    rdfs:label "S-002" .
+
+<https://example.org/ontology/instance/QualityDefect/Q-0017> a <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:label "Q-0017" ;
+    ns5:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1017> .
+
+<https://example.org/ontology/instance/QualityDefect/Q-0019> a <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:label "Q-0019" ;
+    ns5:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1019> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0001> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0001" ;
+    ns1:currentKa 8.850 ;
+    ns1:forceKn 3.050 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1001> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0002> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0002" ;
+    ns1:currentKa 8.900 ;
+    ns1:forceKn 3.100 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1002> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0005> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0005" ;
+    ns1:currentKa 8.800 ;
+    ns1:forceKn 3.100 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1005> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0006> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0006" ;
+    ns1:currentKa 8.850 ;
+    ns1:forceKn 3.000 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1006> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0009> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0009" ;
+    ns1:currentKa 9.000 ;
+    ns1:forceKn 3.000 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1009> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0010> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0010" ;
+    ns1:currentKa 8.800 ;
+    ns1:forceKn 3.050 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1010> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0013> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0013" ;
+    ns1:currentKa 8.950 ;
+    ns1:forceKn 3.050 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1013> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0014> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0014" ;
+    ns1:currentKa 9.000 ;
+    ns1:forceKn 3.100 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1014> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0017> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0017" ;
+    ns1:currentKa 7.700 ;
+    ns1:forceKn 3.100 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1017> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0018> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0018" ;
+    ns1:currentKa 8.950 ;
+    ns1:forceKn 3.000 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1018> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0021> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0021" ;
+    ns1:currentKa 8.850 ;
+    ns1:forceKn 3.000 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1021> .
+
+<https://example.org/ontology/instance/RobotTelemetry/A-0022> a <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:label "A-0022" ;
+    ns1:currentKa 8.900 ;
+    ns1:forceKn 3.050 ;
+    ns1:hasOperation <https://example.org/ontology/instance/ManufacturingOperation/W-1022> .
+
+onto:model a owl:Ontology .
+
+ns3:hasMaintenanceActivity a owl:ObjectProperty ;
+    rdfs:label "hasMaintenanceActivity" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range <https://example.org/ontology/class/MaintenanceActivity> .
+
+ns3:hasSpecification a owl:ObjectProperty ;
+    rdfs:label "hasSpecification" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range <https://example.org/ontology/class/ProcessSpecification> .
+
+ns3:lineId a owl:DatatypeProperty ;
+    rdfs:label "lineId" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range xsd:string .
+
+ns3:manufacturer a owl:DatatypeProperty ;
+    rdfs:label "manufacturer" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range xsd:string .
+
+ns3:serialNumber a owl:DatatypeProperty ;
+    rdfs:label "serialNumber" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/MachineTelemetry/currentIAct> a owl:DatatypeProperty ;
+    rdfs:label "currentIAct" ;
+    rdfs:domain <https://example.org/ontology/class/MachineTelemetry> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/ontology/property/MachineTelemetry/forceFAct> a owl:DatatypeProperty ;
+    rdfs:label "forceFAct" ;
+    rdfs:domain <https://example.org/ontology/class/MachineTelemetry> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/ontology/property/MachineTelemetry/hasOperation> a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/MachineTelemetry> ;
+    rdfs:range <https://example.org/ontology/class/ManufacturingOperation> .
+
+ns4:activity a owl:DatatypeProperty ;
+    rdfs:label "activity" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:range xsd:string .
+
+ns4:hasAsset a owl:ObjectProperty ;
+    rdfs:label "hasAsset" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:range <https://example.org/ontology/class/Asset> .
+
+ns4:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:range xsd:dateTime .
+
+ns2:hasAsset a owl:ObjectProperty ;
+    rdfs:label "hasAsset" ;
+    rdfs:domain <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:range <https://example.org/ontology/class/Asset> .
+
+ns2:startedAt a owl:DatatypeProperty ;
+    rdfs:label "startedAt" ;
+    rdfs:domain <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:range xsd:dateTime .
+
+ns5:hasOperation a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range <https://example.org/ontology/class/ManufacturingOperation> .
+
+ns1:currentKa a owl:DatatypeProperty ;
+    rdfs:label "currentKa" ;
+    rdfs:domain <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:range xsd:decimal .
+
+ns1:forceKn a owl:DatatypeProperty ;
+    rdfs:label "forceKn" ;
+    rdfs:domain <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:range xsd:decimal .
+
+ns1:hasOperation a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:range <https://example.org/ontology/class/ManufacturingOperation> .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1001> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1001" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns2:startedAt "2026-11-27T08:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1002> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1002" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-102> ;
+    ns2:startedAt "2026-11-27T08:05:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1005> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1005" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns2:startedAt "2026-11-27T08:20:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1006> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1006" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-102> ;
+    ns2:startedAt "2026-11-27T08:25:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1009> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1009" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns2:startedAt "2026-11-27T08:40:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1010> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1010" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-102> ;
+    ns2:startedAt "2026-11-27T08:45:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1013> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1013" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns2:startedAt "2026-11-27T09:00:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1014> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1014" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-102> ;
+    ns2:startedAt "2026-11-27T09:05:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1018> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1018" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-102> ;
+    ns2:startedAt "2026-11-27T09:25:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1019> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1019" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-103> ;
+    ns2:startedAt "2026-11-27T09:30:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1021> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1021" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns2:startedAt "2026-11-27T09:40:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1022> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1022" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-102> ;
+    ns2:startedAt "2026-11-27T09:45:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/instance/ManufacturingOperation/W-1017> a <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:label "W-1017" ;
+    ns2:hasAsset <https://example.org/ontology/instance/Asset/R-101> ;
+    ns2:startedAt "2026-11-27T09:20:00+00:00"^^xsd:dateTime .
+
+<https://example.org/ontology/class/MachineTelemetry> a owl:Class ;
+    rdfs:label "MachineTelemetry" ;
+    rdfs:comment "Telemetry data collected from machines." .
+
+<https://example.org/ontology/class/ProcessSpecification> a owl:Class ;
+    rdfs:label "ProcessSpecification" ;
+    rdfs:comment "Process specifications for manufacturing." .
+
+<https://example.org/ontology/class/QualityDefect> a owl:Class ;
+    rdfs:label "QualityDefect" ;
+    rdfs:comment "Quality defects in the manufacturing process." .
+
+<https://example.org/ontology/instance/Asset/R-102> a <https://example.org/ontology/class/Asset> ;
+    rdfs:label "R-102" ;
+    ns3:lineId "LINE-101"^^xsd:string ;
+    ns3:manufacturer "KUKA"^^xsd:string ;
+    ns3:serialNumber "SN-5002"^^xsd:string .
+
+<https://example.org/ontology/instance/Asset/R-103> a <https://example.org/ontology/class/Asset> ;
+    rdfs:label "R-103" ;
+    ns3:lineId "LINE-101"^^xsd:string ;
+    ns3:manufacturer "ABB"^^xsd:string ;
+    ns3:serialNumber "SN-5003"^^xsd:string .
+
+<https://example.org/ontology/instance/Asset/R-104> a <https://example.org/ontology/class/Asset> ;
+    rdfs:label "R-104" ;
+    ns3:lineId "LINE-101"^^xsd:string ;
+    ns3:manufacturer "ABB"^^xsd:string ;
+    ns3:serialNumber "SN-5004"^^xsd:string .
+
+<https://example.org/ontology/class/MaintenanceActivity> a owl:Class ;
+    rdfs:label "MaintenanceActivity" ;
+    rdfs:comment "Maintenance activities performed on assets." .
+
+<https://example.org/ontology/instance/Asset/R-101> a <https://example.org/ontology/class/Asset> ;
+    rdfs:label "R-101" ;
+    ns3:lineId "LINE-101"^^xsd:string ;
+    ns3:manufacturer "KUKA"^^xsd:string ;
+    ns3:serialNumber "SN-5001"^^xsd:string .
+
+<https://example.org/ontology/class/Asset> a owl:Class ;
+    rdfs:label "Asset" ;
+    rdfs:comment "Physical assets in the system." .
+
+<https://example.org/ontology/class/RobotTelemetry> a owl:Class ;
+    rdfs:label "RobotTelemetry" ;
+    rdfs:comment "Telemetry data collected from robots." .
+
+<https://example.org/ontology/class/ManufacturingOperation> a owl:Class ;
+    rdfs:label "ManufacturingOperation" ;
+    rdfs:comment "Operations in the manufacturing process." .
+

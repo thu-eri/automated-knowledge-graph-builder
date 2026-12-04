@@ -1,0 +1,379 @@
+{
+  "unique_key_candidates": {
+    "asset_registry": [
+      [
+        "asset_id"
+      ],
+      [
+        "serial_number"
+      ]
+    ],
+    "maintenance": [
+      [
+        "maintenance_id"
+      ],
+      [
+        "timestamp"
+      ],
+      [
+        "equipment_number",
+        "activity"
+      ]
+    ],
+    "mes_operations": [
+      [
+        "operation_id"
+      ],
+      [
+        "component_id"
+      ],
+      [
+        "started_at"
+      ]
+    ],
+    "process_specifications": [
+      [
+        "spec_id"
+      ],
+      [
+        "parameter"
+      ],
+      [
+        "min_value"
+      ],
+      [
+        "max_value"
+      ],
+      [
+        "unit"
+      ]
+    ],
+    "quality_defects": [
+      [
+        "defect_id"
+      ],
+      [
+        "weld_reference"
+      ]
+    ],
+    "telemetry_a": [
+      [
+        "measurement_id"
+      ],
+      [
+        "operation_ref"
+      ],
+      [
+        "timestamp"
+      ]
+    ],
+    "telemetry_b": []
+  },
+  "foreign_key_candidates": [
+    {
+      "source_table": "mes_operations",
+      "source_column": "asset_id",
+      "target_table": "asset_registry",
+      "target_column": "asset_id",
+      "matched_distinct_values": 4,
+      "source_distinct_values": 4,
+      "target_distinct_values": 4,
+      "matched_rows": 24,
+      "source_null_count": 0,
+      "coverage": 1.0,
+      "row_coverage": 1.0,
+      "unmatched_distinct_values": 0,
+      "unmatched_samples": [],
+      "name_match": true,
+      "is_exact": true,
+      "observed_cardinality": "many-to-one",
+      "evidence_score": 0.96
+    },
+    {
+      "source_table": "telemetry_b",
+      "source_column": "job",
+      "target_table": "mes_operations",
+      "target_column": "operation_id",
+      "matched_distinct_values": 12,
+      "source_distinct_values": 13,
+      "target_distinct_values": 24,
+      "matched_rows": 13,
+      "source_null_count": 0,
+      "coverage": 0.9231,
+      "row_coverage": 0.9286,
+      "unmatched_distinct_values": 1,
+      "unmatched_samples": [
+        "W-9999"
+      ],
+      "name_match": false,
+      "is_exact": false,
+      "observed_cardinality": "many-to-one",
+      "evidence_score": 0.8577
+    },
+    {
+      "source_table": "telemetry_a",
+      "source_column": "robot_id",
+      "target_table": "asset_registry",
+      "target_column": "asset_id",
+      "matched_distinct_values": 2,
+      "source_distinct_values": 2,
+      "target_distinct_values": 4,
+      "matched_rows": 12,
+      "source_null_count": 0,
+      "coverage": 1.0,
+      "row_coverage": 1.0,
+      "unmatched_distinct_values": 0,
+      "unmatched_samples": [],
+      "name_match": false,
+      "is_exact": true,
+      "observed_cardinality": "many-to-one",
+      "evidence_score": 0.78
+    },
+    {
+      "source_table": "telemetry_b",
+      "source_column": "machine.serial",
+      "target_table": "asset_registry",
+      "target_column": "serial_number",
+      "matched_distinct_values": 2,
+      "source_distinct_values": 2,
+      "target_distinct_values": 4,
+      "matched_rows": 13,
+      "source_null_count": 1,
+      "coverage": 1.0,
+      "row_coverage": 1.0,
+      "unmatched_distinct_values": 0,
+      "unmatched_samples": [],
+      "name_match": false,
+      "is_exact": true,
+      "observed_cardinality": "many-to-one",
+      "evidence_score": 0.78
+    },
+    {
+      "source_table": "telemetry_a",
+      "source_column": "operation_ref",
+      "target_table": "mes_operations",
+      "target_column": "operation_id",
+      "matched_distinct_values": 12,
+      "source_distinct_values": 12,
+      "target_distinct_values": 24,
+      "matched_rows": 12,
+      "source_null_count": 0,
+      "coverage": 1.0,
+      "row_coverage": 1.0,
+      "unmatched_distinct_values": 0,
+      "unmatched_samples": [],
+      "name_match": false,
+      "is_exact": true,
+      "observed_cardinality": "one-to-one",
+      "evidence_score": 0.75
+    },
+    {
+      "source_table": "telemetry_a",
+      "source_column": "timestamp",
+      "target_table": "mes_operations",
+      "target_column": "started_at",
+      "matched_distinct_values": 12,
+      "source_distinct_values": 12,
+      "target_distinct_values": 24,
+      "matched_rows": 12,
+      "source_null_count": 0,
+      "coverage": 1.0,
+      "row_coverage": 1.0,
+      "unmatched_distinct_values": 0,
+      "unmatched_samples": [],
+      "name_match": false,
+      "is_exact": true,
+      "observed_cardinality": "one-to-one",
+      "evidence_score": 0.75
+    },
+    {
+      "source_table": "quality_defects",
+      "source_column": "weld_reference",
+      "target_table": "mes_operations",
+      "target_column": "operation_id",
+      "matched_distinct_values": 2,
+      "source_distinct_values": 2,
+      "target_distinct_values": 24,
+      "matched_rows": 2,
+      "source_null_count": 0,
+      "coverage": 1.0,
+      "row_coverage": 1.0,
+      "unmatched_distinct_values": 0,
+      "unmatched_samples": [],
+      "name_match": false,
+      "is_exact": true,
+      "observed_cardinality": "one-to-one",
+      "evidence_score": 0.63
+    }
+  ],
+  "functional_dependencies": {
+    "asset_registry": [],
+    "maintenance": [],
+    "mes_operations": [],
+    "process_specifications": [],
+    "quality_defects": [],
+    "telemetry_a": [],
+    "telemetry_b": [
+      {
+        "determinant": "event_id",
+        "dependent": "machine.EQ_NR",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "event_id",
+        "dependent": "machine.serial",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 12,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "event_id",
+        "dependent": "job",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "event_id",
+        "dependent": "time",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "event_id",
+        "dependent": "signals.I_ACT",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 12,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "event_id",
+        "dependent": "signals.F_ACT",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "machine.EQ_NR",
+        "dependent": "machine.serial",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 2,
+        "repeated_determinant_groups": 2
+      },
+      {
+        "determinant": "machine.serial",
+        "dependent": "machine.EQ_NR",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 2,
+        "repeated_determinant_groups": 2
+      },
+      {
+        "determinant": "job",
+        "dependent": "event_id",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "job",
+        "dependent": "machine.EQ_NR",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "job",
+        "dependent": "machine.serial",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 12,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "job",
+        "dependent": "time",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "job",
+        "dependent": "signals.I_ACT",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 12,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "job",
+        "dependent": "signals.F_ACT",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "time",
+        "dependent": "event_id",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "time",
+        "dependent": "machine.EQ_NR",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "time",
+        "dependent": "machine.serial",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 12,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "time",
+        "dependent": "job",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "time",
+        "dependent": "signals.I_ACT",
+        "compared_rows": 13,
+        "excluded_rows": 1,
+        "determinant_distinct_values": 12,
+        "repeated_determinant_groups": 1
+      },
+      {
+        "determinant": "time",
+        "dependent": "signals.F_ACT",
+        "compared_rows": 14,
+        "excluded_rows": 0,
+        "determinant_distinct_values": 13,
+        "repeated_determinant_groups": 1
+      }
+    ]
+  }
+}

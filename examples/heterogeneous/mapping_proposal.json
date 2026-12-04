@@ -1,0 +1,150 @@
+{
+  "mappings": [
+    {
+      "class_name": "Asset",
+      "table": "asset_registry",
+      "key": "asset_id",
+      "attributes": [
+        {
+          "property_name": "serialNumber",
+          "column": "serial_number"
+        },
+        {
+          "property_name": "manufacturer",
+          "column": "manufacturer"
+        },
+        {
+          "property_name": "lineId",
+          "column": "line_id"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "class_name": "MaintenanceActivity",
+      "table": "maintenance",
+      "key": "maintenance_id",
+      "attributes": [
+        {
+          "property_name": "timestamp",
+          "column": "timestamp"
+        },
+        {
+          "property_name": "activity",
+          "column": "activity"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasAsset",
+          "column": "equipment_number"
+        }
+      ]
+    },
+    {
+      "class_name": "ManufacturingOperation",
+      "table": "mes_operations",
+      "key": "operation_id",
+      "attributes": [
+        {
+          "property_name": "startedAt",
+          "column": "started_at"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasAsset",
+          "column": "asset_id"
+        }
+      ]
+    },
+    {
+      "class_name": "ProcessSpecification",
+      "table": "process_specifications",
+      "key": "spec_id",
+      "attributes": [
+        {
+          "property_name": "parameter",
+          "column": "parameter"
+        },
+        {
+          "property_name": "minValue",
+          "column": "min_value"
+        },
+        {
+          "property_name": "maxValue",
+          "column": "max_value"
+        },
+        {
+          "property_name": "unit",
+          "column": "unit"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "class_name": "QualityDefect",
+      "table": "quality_defects",
+      "key": "defect_id",
+      "attributes": [
+        {
+          "property_name": "defectType",
+          "column": "defect_type"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasOperation",
+          "column": "weld_reference"
+        }
+      ]
+    },
+    {
+      "class_name": "MachineTelemetry",
+      "table": "telemetry_b",
+      "key": "event_id",
+      "attributes": [
+        {
+          "property_name": "machine.EQ_NR",
+          "column": "machine.EQ_NR"
+        },
+        {
+          "property_name": "signals.I_ACT",
+          "column": "signals.I_ACT"
+        },
+        {
+          "property_name": "signals.F_ACT",
+          "column": "signals.F_ACT"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasOperation",
+          "column": "job"
+        }
+      ]
+    },
+    {
+      "class_name": "RobotTelemetry",
+      "table": "telemetry_a",
+      "key": "measurement_id",
+      "attributes": [
+        {
+          "property_name": "currentKa",
+          "column": "current_ka"
+        },
+        {
+          "property_name": "forceKn",
+          "column": "force_kn"
+        }
+      ],
+      "relationships": [
+        {
+          "property_name": "hasOperation",
+          "column": "operation_ref"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,455 @@
+{
+  "classes": [
+    {
+      "rationale": "Represents physical assets in the system.",
+      "evidence": [
+        {
+          "table": "asset_registry",
+          "columns": [
+            "asset_id",
+            "serial_number",
+            "manufacturer",
+            "line_id"
+          ],
+          "observation": "asset_id and serial_number are unique identifiers."
+        }
+      ],
+      "name": "Asset",
+      "description": "Physical assets in the system."
+    },
+    {
+      "rationale": "Represents maintenance activities performed on assets.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "maintenance_id",
+            "equipment_number",
+            "timestamp",
+            "activity"
+          ],
+          "observation": "equipment_number and activity are used to link to assets."
+        }
+      ],
+      "name": "MaintenanceActivity",
+      "description": "Maintenance activities performed on assets."
+    },
+    {
+      "rationale": "Represents operations in the manufacturing process.",
+      "evidence": [
+        {
+          "table": "mes_operations",
+          "columns": [
+            "operation_id",
+            "asset_id",
+            "component_id",
+            "started_at"
+          ],
+          "observation": "operation_id and component_id are unique identifiers."
+        }
+      ],
+      "name": "ManufacturingOperation",
+      "description": "Operations in the manufacturing process."
+    },
+    {
+      "rationale": "Represents quality defects in the manufacturing process.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "defect_id",
+            "weld_reference",
+            "defect_type"
+          ],
+          "observation": "weld_reference links to operations."
+        }
+      ],
+      "name": "QualityDefect",
+      "description": "Quality defects in the manufacturing process."
+    },
+    {
+      "rationale": "Represents telemetry data collected from robots.",
+      "evidence": [
+        {
+          "table": "telemetry_a",
+          "columns": [
+            "measurement_id",
+            "robot_id",
+            "operation_ref",
+            "timestamp",
+            "current_ka",
+            "force_kn"
+          ],
+          "observation": "operation_ref links to operations."
+        }
+      ],
+      "name": "RobotTelemetry",
+      "description": "Telemetry data collected from robots."
+    },
+    {
+      "rationale": "Represents telemetry data collected from machines.",
+      "evidence": [
+        {
+          "table": "telemetry_b",
+          "columns": [
+            "event_id",
+            "machine.EQ_NR",
+            "machine.serial",
+            "job",
+            "time",
+            "signals.I_ACT",
+            "signals.F_ACT",
+            "units.I_ACT",
+            "units.F_ACT"
+          ],
+          "observation": "machine.EQ_NR and machine.serial link to assets."
+        }
+      ],
+      "name": "MachineTelemetry",
+      "description": "Telemetry data collected from machines."
+    },
+    {
+      "rationale": "Represents process specifications for manufacturing.",
+      "evidence": [
+        {
+          "table": "process_specifications",
+          "columns": [
+            "spec_id",
+            "parameter",
+            "min_value",
+            "max_value",
+            "unit"
+          ],
+          "observation": "spec_id is a unique identifier."
+        }
+      ],
+      "name": "ProcessSpecification",
+      "description": "Process specifications for manufacturing."
+    },
+    {
+      "rationale": "Represents the relationship between assets and their specifications.",
+      "evidence": [
+        {
+          "table": "process_specifications",
+          "columns": [
+            "spec_id",
+            "parameter",
+            "min_value",
+            "max_value",
+            "unit"
+          ],
+          "observation": "spec_id is a unique identifier."
+        }
+      ],
+      "name": "AssetSpecification",
+      "description": "Relationship between assets and their specifications."
+    }
+  ],
+  "object_properties": [
+    {
+      "rationale": "Links an asset to its maintenance activity.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "equipment_number"
+          ],
+          "observation": "equipment_number links to asset_id."
+        }
+      ],
+      "name": "hasMaintenanceActivity",
+      "domain": "Asset",
+      "range": "MaintenanceActivity"
+    },
+    {
+      "rationale": "Links a maintenance activity to its asset.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "equipment_number"
+          ],
+          "observation": "equipment_number links to asset_id."
+        }
+      ],
+      "name": "hasAsset",
+      "domain": "MaintenanceActivity",
+      "range": "Asset"
+    },
+    {
+      "rationale": "Links a manufacturing operation to its asset.",
+      "evidence": [
+        {
+          "table": "mes_operations",
+          "columns": [
+            "asset_id"
+          ],
+          "observation": "asset_id links to asset_id."
+        }
+      ],
+      "name": "hasAsset",
+      "domain": "ManufacturingOperation",
+      "range": "Asset"
+    },
+    {
+      "rationale": "Links a manufacturing operation to its component.",
+      "evidence": [
+        {
+          "table": "mes_operations",
+          "columns": [
+            "component_id"
+          ],
+          "observation": "component_id links to component_id."
+        }
+      ],
+      "name": "hasComponent",
+      "domain": "ManufacturingOperation",
+      "range": "Component"
+    },
+    {
+      "rationale": "Links a quality defect to its operation.",
+      "evidence": [
+        {
+          "table": "quality_defects",
+          "columns": [
+            "weld_reference"
+          ],
+          "observation": "weld_reference links to operation_id."
+        }
+      ],
+      "name": "hasOperation",
+      "domain": "QualityDefect",
+      "range": "ManufacturingOperation"
+    },
+    {
+      "rationale": "Links a robot telemetry to its operation.",
+      "evidence": [
+        {
+          "table": "telemetry_a",
+          "columns": [
+            "operation_ref"
+          ],
+          "observation": "operation_ref links to operation_id."
+        }
+      ],
+      "name": "hasOperation",
+      "domain": "RobotTelemetry",
+      "range": "ManufacturingOperation"
+    },
+    {
+      "rationale": "Links a machine telemetry to its operation.",
+      "evidence": [
+        {
+          "table": "telemetry_b",
+          "columns": [
+            "job"
+          ],
+          "observation": "job links to operation_id."
+        }
+      ],
+      "name": "hasOperation",
+      "domain": "MachineTelemetry",
+      "range": "ManufacturingOperation"
+    },
+    {
+      "rationale": "Links an asset to its process specification.",
+      "evidence": [
+        {
+          "table": "process_specifications",
+          "columns": [
+            "parameter"
+          ],
+          "observation": "parameter links to asset_id."
+        }
+      ],
+      "name": "hasSpecification",
+      "domain": "Asset",
+      "range": "ProcessSpecification"
+    }
+  ],
+  "datatype_properties": [
+    {
+      "rationale": "Stores the serial number of an asset.",
+      "evidence": [
+        {
+          "table": "asset_registry",
+          "columns": [
+            "serial_number"
+          ],
+          "observation": "serial_number is a unique identifier."
+        }
+      ],
+      "name": "serialNumber",
+      "domain": "Asset",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the manufacturer of an asset.",
+      "evidence": [
+        {
+          "table": "asset_registry",
+          "columns": [
+            "manufacturer"
+          ],
+          "observation": "manufacturer is a descriptive attribute."
+        }
+      ],
+      "name": "manufacturer",
+      "domain": "Asset",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the line ID of an asset.",
+      "evidence": [
+        {
+          "table": "asset_registry",
+          "columns": [
+            "line_id"
+          ],
+          "observation": "line_id is a descriptive attribute."
+        }
+      ],
+      "name": "lineId",
+      "domain": "Asset",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the timestamp of a maintenance activity.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "timestamp"
+          ],
+          "observation": "timestamp is a descriptive attribute."
+        }
+      ],
+      "name": "timestamp",
+      "domain": "MaintenanceActivity",
+      "datatype": "xsd:dateTime"
+    },
+    {
+      "rationale": "Stores the activity performed during a maintenance activity.",
+      "evidence": [
+        {
+          "table": "maintenance",
+          "columns": [
+            "activity"
+          ],
+          "observation": "activity is a descriptive attribute."
+        }
+      ],
+      "name": "activity",
+      "domain": "MaintenanceActivity",
+      "datatype": "xsd:string"
+    },
+    {
+      "rationale": "Stores the timestamp of a manufacturing operation.",
+      "evidence": [
+        {
+          "table": "mes_operations",
+          "columns": [
+            "started_at"
+          ],
+          "observation": "started_at is a descriptive attribute."
+        }
+      ],
+      "name": "startedAt",
+      "domain": "ManufacturingOperation",
+      "datatype": "xsd:dateTime"
+    },
+    {
+      "rationale": "Stores the current value in kiloamperes for a robot telemetry.",
+      "evidence": [
+        {
+          "table": "telemetry_a",
+          "columns": [
+            "current_ka"
+          ],
+          "observation": "current_ka is a descriptive attribute."
+        }
+      ],
+      "name": "currentKa",
+      "domain": "RobotTelemetry",
+      "datatype": "xsd:decimal"
+    },
+    {
+      "rationale": "Stores the force value in kilonewtons for a robot telemetry.",
+      "evidence": [
+        {
+          "table": "telemetry_a",
+          "columns": [
+            "force_kn"
+          ],
+          "observation": "force_kn is a descriptive attribute."
+        }
+      ],
+      "name": "forceKn",
+      "domain": "RobotTelemetry",
+      "datatype": "xsd:decimal"
+    },
+    {
+      "rationale": "Stores the current value in amperes for a machine telemetry.",
+      "evidence": [
+        {
+          "table": "telemetry_b",
+          "columns": [
+            "signals.I_ACT"
+          ],
+          "observation": "signals.I_ACT is a descriptive attribute."
+        }
+      ],
+      "name": "currentIAct",
+      "domain": "MachineTelemetry",
+      "datatype": "xsd:integer"
+    },
+    {
+      "rationale": "Stores the force value in newtons for a machine telemetry.",
+      "evidence": [
+        {
+          "table": "telemetry_b",
+          "columns": [
+            "signals.F_ACT"
+          ],
+          "observation": "signals.F_ACT is a descriptive attribute."
+        }
+      ],
+      "name": "forceFAct",
+      "domain": "MachineTelemetry",
+      "datatype": "xsd:integer"
+    }
+  ],
+  "subclass_relations": [
+    {
+      "rationale": "Asset can be a robot or a machine.",
+      "evidence": [
+        {
+          "table": "telemetry_a",
+          "columns": [
+            "robot_id"
+          ],
+          "observation": "robot_id links to asset_id."
+        }
+      ],
+      "child": "Robot",
+      "parent": "Asset"
+    },
+    {
+      "rationale": "Asset can be a machine.",
+      "evidence": [
+        {
+          "table": "telemetry_b",
+          "columns": [
+            "machine.EQ_NR"
+          ],
+          "observation": "machine.EQ_NR links to asset_id."
+        }
+      ],
+      "child": "Machine",
+      "parent": "Asset"
+    }
+  ],
+  "unresolved": [
+    "The relationship between telemetry data and process specifications is ambiguous."
+  ]
+}

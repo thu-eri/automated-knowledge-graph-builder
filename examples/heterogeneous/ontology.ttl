@@ -1,0 +1,124 @@
+@prefix onto: <https://example.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontology/class/AssetSpecification> a owl:Class ;
+    rdfs:label "AssetSpecification" ;
+    rdfs:comment "Relationship between assets and their specifications." .
+
+onto:model a owl:Ontology .
+
+<https://example.org/ontology/property/Asset/hasMaintenanceActivity> a owl:ObjectProperty ;
+    rdfs:label "hasMaintenanceActivity" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range <https://example.org/ontology/class/MaintenanceActivity> .
+
+<https://example.org/ontology/property/Asset/hasSpecification> a owl:ObjectProperty ;
+    rdfs:label "hasSpecification" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range <https://example.org/ontology/class/ProcessSpecification> .
+
+<https://example.org/ontology/property/Asset/lineId> a owl:DatatypeProperty ;
+    rdfs:label "lineId" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/Asset/manufacturer> a owl:DatatypeProperty ;
+    rdfs:label "manufacturer" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/Asset/serialNumber> a owl:DatatypeProperty ;
+    rdfs:label "serialNumber" ;
+    rdfs:domain <https://example.org/ontology/class/Asset> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/MachineTelemetry/currentIAct> a owl:DatatypeProperty ;
+    rdfs:label "currentIAct" ;
+    rdfs:domain <https://example.org/ontology/class/MachineTelemetry> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/ontology/property/MachineTelemetry/forceFAct> a owl:DatatypeProperty ;
+    rdfs:label "forceFAct" ;
+    rdfs:domain <https://example.org/ontology/class/MachineTelemetry> ;
+    rdfs:range xsd:integer .
+
+<https://example.org/ontology/property/MachineTelemetry/hasOperation> a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/MachineTelemetry> ;
+    rdfs:range <https://example.org/ontology/class/ManufacturingOperation> .
+
+<https://example.org/ontology/property/MaintenanceActivity/activity> a owl:DatatypeProperty ;
+    rdfs:label "activity" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:range xsd:string .
+
+<https://example.org/ontology/property/MaintenanceActivity/hasAsset> a owl:ObjectProperty ;
+    rdfs:label "hasAsset" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:range <https://example.org/ontology/class/Asset> .
+
+<https://example.org/ontology/property/MaintenanceActivity/timestamp> a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:domain <https://example.org/ontology/class/MaintenanceActivity> ;
+    rdfs:range xsd:dateTime .
+
+<https://example.org/ontology/property/ManufacturingOperation/hasAsset> a owl:ObjectProperty ;
+    rdfs:label "hasAsset" ;
+    rdfs:domain <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:range <https://example.org/ontology/class/Asset> .
+
+<https://example.org/ontology/property/ManufacturingOperation/startedAt> a owl:DatatypeProperty ;
+    rdfs:label "startedAt" ;
+    rdfs:domain <https://example.org/ontology/class/ManufacturingOperation> ;
+    rdfs:range xsd:dateTime .
+
+<https://example.org/ontology/property/QualityDefect/hasOperation> a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/QualityDefect> ;
+    rdfs:range <https://example.org/ontology/class/ManufacturingOperation> .
+
+<https://example.org/ontology/property/RobotTelemetry/currentKa> a owl:DatatypeProperty ;
+    rdfs:label "currentKa" ;
+    rdfs:domain <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:range xsd:decimal .
+
+<https://example.org/ontology/property/RobotTelemetry/forceKn> a owl:DatatypeProperty ;
+    rdfs:label "forceKn" ;
+    rdfs:domain <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:range xsd:decimal .
+
+<https://example.org/ontology/property/RobotTelemetry/hasOperation> a owl:ObjectProperty ;
+    rdfs:label "hasOperation" ;
+    rdfs:domain <https://example.org/ontology/class/RobotTelemetry> ;
+    rdfs:range <https://example.org/ontology/class/ManufacturingOperation> .
+
+<https://example.org/ontology/class/ProcessSpecification> a owl:Class ;
+    rdfs:label "ProcessSpecification" ;
+    rdfs:comment "Process specifications for manufacturing." .
+
+<https://example.org/ontology/class/QualityDefect> a owl:Class ;
+    rdfs:label "QualityDefect" ;
+    rdfs:comment "Quality defects in the manufacturing process." .
+
+<https://example.org/ontology/class/MachineTelemetry> a owl:Class ;
+    rdfs:label "MachineTelemetry" ;
+    rdfs:comment "Telemetry data collected from machines." .
+
+<https://example.org/ontology/class/RobotTelemetry> a owl:Class ;
+    rdfs:label "RobotTelemetry" ;
+    rdfs:comment "Telemetry data collected from robots." .
+
+<https://example.org/ontology/class/MaintenanceActivity> a owl:Class ;
+    rdfs:label "MaintenanceActivity" ;
+    rdfs:comment "Maintenance activities performed on assets." .
+
+<https://example.org/ontology/class/ManufacturingOperation> a owl:Class ;
+    rdfs:label "ManufacturingOperation" ;
+    rdfs:comment "Operations in the manufacturing process." .
+
+<https://example.org/ontology/class/Asset> a owl:Class ;
+    rdfs:label "Asset" ;
+    rdfs:comment "Physical assets in the system." .
+

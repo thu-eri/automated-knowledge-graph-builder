@@ -1,0 +1,589 @@
+{
+  "table_count": 6,
+  "total_rows": 81,
+  "tables": [
+    {
+      "name": "equipment",
+      "source_file": "equipment.csv",
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "robot_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "name": "manufacturer",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "KUKA",
+            "ABB"
+          ]
+        },
+        {
+          "name": "line_id",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "LINE-101"
+          ]
+        },
+        {
+          "name": "gun_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "G-101",
+            "G-102"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "robot_id"
+        ],
+        [
+          "manufacturer"
+        ],
+        [
+          "gun_id"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "robot_id",
+          "target_table": "maintenance",
+          "target_column": "equipment_number",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "one-to-one",
+          "evidence_score": 0.63
+        }
+      ],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "maintenance",
+      "source_file": "maintenance.csv",
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "maintenance_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "M-101",
+            "M-102"
+          ]
+        },
+        {
+          "name": "equipment_number",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "Electrode Replacement"
+          ]
+        },
+        {
+          "name": "timestamp",
+          "type": "datetime",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "2026-11-26T08:00:00+00:00"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "maintenance_id"
+        ],
+        [
+          "equipment_number"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "equipment_number",
+          "target_table": "equipment",
+          "target_column": "robot_id",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "one-to-one",
+          "evidence_score": 0.63
+        }
+      ],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "operations",
+      "source_file": "operations.csv",
+      "row_count": 24,
+      "columns": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "unique_count": 24,
+          "null_count": 0,
+          "samples": [
+            "W-1001",
+            "W-1002"
+          ]
+        },
+        {
+          "name": "robot_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "name": "gun_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "G-101",
+            "G-102"
+          ]
+        },
+        {
+          "name": "component_id",
+          "type": "string",
+          "unique_count": 24,
+          "null_count": 0,
+          "samples": [
+            "B-1001",
+            "B-1002"
+          ]
+        },
+        {
+          "name": "component_name",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "Side Panel"
+          ]
+        },
+        {
+          "name": "timestamp",
+          "type": "datetime",
+          "unique_count": 12,
+          "null_count": 0,
+          "samples": [
+            "2026-11-27T08:00:00+00:00",
+            "2026-11-27T08:05:00+00:00"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "operation_id"
+        ],
+        [
+          "component_id"
+        ],
+        [
+          "robot_id",
+          "timestamp"
+        ],
+        [
+          "gun_id",
+          "timestamp"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "robot_id",
+          "target_table": "equipment",
+          "target_column": "robot_id",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.88
+        },
+        {
+          "source_column": "gun_id",
+          "target_table": "equipment",
+          "target_column": "gun_id",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.88
+        },
+        {
+          "source_column": "robot_id",
+          "target_table": "maintenance",
+          "target_column": "equipment_number",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.78
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": "robot_id",
+          "dependent": "gun_id",
+          "compared_rows": 24,
+          "excluded_rows": 0,
+          "repeated_groups": 2
+        },
+        {
+          "determinant": "gun_id",
+          "dependent": "robot_id",
+          "compared_rows": 24,
+          "excluded_rows": 0,
+          "repeated_groups": 2
+        }
+      ],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "process_measurements",
+      "source_file": "process_measurements.csv",
+      "row_count": 48,
+      "columns": [
+        {
+          "name": "measurement_id",
+          "type": "string",
+          "unique_count": 48,
+          "null_count": 0,
+          "samples": [
+            "PM-1001-C",
+            "PM-1001-F"
+          ]
+        },
+        {
+          "name": "operation_id",
+          "type": "string",
+          "unique_count": 24,
+          "null_count": 0,
+          "samples": [
+            "W-1001",
+            "W-1002"
+          ]
+        },
+        {
+          "name": "spec_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "PS-CURRENT",
+            "PS-FORCE"
+          ]
+        },
+        {
+          "name": "parameter",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "Welding Current",
+            "Electrode Force"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "float",
+          "unique_count": 38,
+          "null_count": 0,
+          "samples": [
+            "9.08",
+            "3.22"
+          ]
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "kA",
+            "kN"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "measurement_id"
+        ],
+        [
+          "operation_id",
+          "spec_id"
+        ],
+        [
+          "operation_id",
+          "parameter"
+        ],
+        [
+          "operation_id",
+          "value"
+        ],
+        [
+          "operation_id",
+          "unit"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "operation_id",
+          "target_table": "operations",
+          "target_column": "operation_id",
+          "coverage": 1.0,
+          "matched_values": 24,
+          "cardinality": "many-to-one",
+          "evidence_score": 1.0
+        },
+        {
+          "source_column": "spec_id",
+          "target_table": "process_specifications",
+          "target_column": "spec_id",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.88
+        },
+        {
+          "source_column": "parameter",
+          "target_table": "process_specifications",
+          "target_column": "parameter",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.88
+        },
+        {
+          "source_column": "unit",
+          "target_table": "process_specifications",
+          "target_column": "unit",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.88
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": "value",
+          "dependent": "spec_id",
+          "compared_rows": 48,
+          "excluded_rows": 0,
+          "repeated_groups": 8
+        },
+        {
+          "determinant": "value",
+          "dependent": "parameter",
+          "compared_rows": 48,
+          "excluded_rows": 0,
+          "repeated_groups": 8
+        },
+        {
+          "determinant": "value",
+          "dependent": "unit",
+          "compared_rows": 48,
+          "excluded_rows": 0,
+          "repeated_groups": 8
+        },
+        {
+          "determinant": "spec_id",
+          "dependent": "parameter",
+          "compared_rows": 48,
+          "excluded_rows": 0,
+          "repeated_groups": 2
+        }
+      ],
+      "omitted_references": 0,
+      "omitted_dependencies": 5
+    },
+    {
+      "name": "process_specifications",
+      "source_file": "process_specifications.csv",
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "spec_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "PS-CURRENT",
+            "PS-FORCE"
+          ]
+        },
+        {
+          "name": "parameter",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "Welding Current",
+            "Electrode Force"
+          ]
+        },
+        {
+          "name": "min_value",
+          "type": "float",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "8.5",
+            "3.0"
+          ]
+        },
+        {
+          "name": "max_value",
+          "type": "float",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "9.5",
+            "4.0"
+          ]
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "kA",
+            "kN"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "spec_id"
+        ],
+        [
+          "parameter"
+        ],
+        [
+          "min_value"
+        ],
+        [
+          "max_value"
+        ],
+        [
+          "unit"
+        ]
+      ],
+      "references": [],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "quality_defects",
+      "source_file": "quality_defects.csv",
+      "row_count": 3,
+      "columns": [
+        {
+          "name": "defect_id",
+          "type": "string",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "Q-1004",
+            "Q-1005"
+          ]
+        },
+        {
+          "name": "weld_reference",
+          "type": "string",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "W-1004",
+            "W-1005"
+          ]
+        },
+        {
+          "name": "defect_type",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "Weak Weld"
+          ]
+        },
+        {
+          "name": "severity",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "High"
+          ]
+        },
+        {
+          "name": "timestamp",
+          "type": "datetime",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "2026-11-27T08:25:00+00:00",
+            "2026-11-27T08:30:00+00:00"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "defect_id"
+        ],
+        [
+          "weld_reference"
+        ],
+        [
+          "timestamp"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "weld_reference",
+          "target_table": "operations",
+          "target_column": "operation_id",
+          "coverage": 1.0,
+          "matched_values": 3,
+          "cardinality": "one-to-one",
+          "evidence_score": 0.67
+        }
+      ],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    }
+  ]
+}

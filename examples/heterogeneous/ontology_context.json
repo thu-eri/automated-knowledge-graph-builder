@@ -1,0 +1,593 @@
+{
+  "table_count": 7,
+  "total_rows": 61,
+  "tables": [
+    {
+      "name": "asset_registry",
+      "source_file": "asset_registry.csv",
+      "row_count": 4,
+      "columns": [
+        {
+          "name": "asset_id",
+          "type": "string",
+          "unique_count": 4,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "name": "serial_number",
+          "type": "string",
+          "unique_count": 4,
+          "null_count": 0,
+          "samples": [
+            "SN-5001",
+            "SN-5002"
+          ]
+        },
+        {
+          "name": "manufacturer",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "KUKA",
+            "ABB"
+          ]
+        },
+        {
+          "name": "line_id",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "LINE-101"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "asset_id"
+        ],
+        [
+          "serial_number"
+        ]
+      ],
+      "references": [],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "maintenance",
+      "source_file": "maintenance.csv",
+      "row_count": 3,
+      "columns": [
+        {
+          "name": "maintenance_id",
+          "type": "string",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "M-001",
+            "M-002"
+          ]
+        },
+        {
+          "name": "equipment_number",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "RB003"
+          ]
+        },
+        {
+          "name": "timestamp",
+          "type": "datetime",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "2026-11-26T08:00:00+00:00",
+            "2026-11-26T14:00:00+00:00"
+          ]
+        },
+        {
+          "name": "activity",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "Electrode change",
+            "Inspection"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "maintenance_id"
+        ],
+        [
+          "timestamp"
+        ],
+        [
+          "equipment_number",
+          "activity"
+        ]
+      ],
+      "references": [],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "mes_operations",
+      "source_file": "mes_operations.csv",
+      "row_count": 24,
+      "columns": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "unique_count": 24,
+          "null_count": 0,
+          "samples": [
+            "W-1001",
+            "W-1002"
+          ]
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "unique_count": 4,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "name": "component_id",
+          "type": "string",
+          "unique_count": 24,
+          "null_count": 0,
+          "samples": [
+            "C-2001",
+            "C-2002"
+          ]
+        },
+        {
+          "name": "started_at",
+          "type": "datetime",
+          "unique_count": 24,
+          "null_count": 0,
+          "samples": [
+            "2026-11-27T08:00:00+00:00",
+            "2026-11-27T08:05:00+00:00"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "operation_id"
+        ],
+        [
+          "component_id"
+        ],
+        [
+          "started_at"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "asset_id",
+          "target_table": "asset_registry",
+          "target_column": "asset_id",
+          "coverage": 1.0,
+          "matched_values": 4,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.96
+        }
+      ],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "process_specifications",
+      "source_file": "process_specifications.csv",
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "spec_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "S-001",
+            "S-002"
+          ]
+        },
+        {
+          "name": "parameter",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "Welding current",
+            "Electrode force"
+          ]
+        },
+        {
+          "name": "min_value",
+          "type": "float",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "8.5",
+            "2.8"
+          ]
+        },
+        {
+          "name": "max_value",
+          "type": "float",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "9.5",
+            "3.5"
+          ]
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "kA",
+            "kN"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "spec_id"
+        ],
+        [
+          "parameter"
+        ],
+        [
+          "min_value"
+        ],
+        [
+          "max_value"
+        ],
+        [
+          "unit"
+        ]
+      ],
+      "references": [],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "quality_defects",
+      "source_file": "quality_defects.csv",
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "defect_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "Q-0017",
+            "Q-0019"
+          ]
+        },
+        {
+          "name": "weld_reference",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "W-1017",
+            "W-1019"
+          ]
+        },
+        {
+          "name": "defect_type",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "Weak Weld"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "defect_id"
+        ],
+        [
+          "weld_reference"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "weld_reference",
+          "target_table": "mes_operations",
+          "target_column": "operation_id",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "one-to-one",
+          "evidence_score": 0.63
+        }
+      ],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "telemetry_a",
+      "source_file": "telemetry_a.csv",
+      "row_count": 12,
+      "columns": [
+        {
+          "name": "measurement_id",
+          "type": "string",
+          "unique_count": 12,
+          "null_count": 0,
+          "samples": [
+            "A-0001",
+            "A-0002"
+          ]
+        },
+        {
+          "name": "robot_id",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 0,
+          "samples": [
+            "R-101",
+            "R-102"
+          ]
+        },
+        {
+          "name": "operation_ref",
+          "type": "string",
+          "unique_count": 12,
+          "null_count": 0,
+          "samples": [
+            "W-1001",
+            "W-1002"
+          ]
+        },
+        {
+          "name": "timestamp",
+          "type": "datetime",
+          "unique_count": 12,
+          "null_count": 0,
+          "samples": [
+            "2026-11-27T08:00:00+00:00",
+            "2026-11-27T08:05:00+00:00"
+          ]
+        },
+        {
+          "name": "current_ka",
+          "type": "float",
+          "unique_count": 6,
+          "null_count": 0,
+          "samples": [
+            "8.850",
+            "8.900"
+          ]
+        },
+        {
+          "name": "force_kn",
+          "type": "float",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "3.050",
+            "3.100"
+          ]
+        }
+      ],
+      "candidate_keys": [
+        [
+          "measurement_id"
+        ],
+        [
+          "operation_ref"
+        ],
+        [
+          "timestamp"
+        ]
+      ],
+      "references": [
+        {
+          "source_column": "robot_id",
+          "target_table": "asset_registry",
+          "target_column": "asset_id",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.78
+        },
+        {
+          "source_column": "operation_ref",
+          "target_table": "mes_operations",
+          "target_column": "operation_id",
+          "coverage": 1.0,
+          "matched_values": 12,
+          "cardinality": "one-to-one",
+          "evidence_score": 0.75
+        },
+        {
+          "source_column": "timestamp",
+          "target_table": "mes_operations",
+          "target_column": "started_at",
+          "coverage": 1.0,
+          "matched_values": 12,
+          "cardinality": "one-to-one",
+          "evidence_score": 0.75
+        }
+      ],
+      "functional_dependencies": [],
+      "omitted_references": 0,
+      "omitted_dependencies": 0
+    },
+    {
+      "name": "telemetry_b",
+      "source_file": "telemetry_b.json",
+      "row_count": 14,
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "unique_count": 13,
+          "null_count": 0,
+          "samples": [
+            "B-0003",
+            "B-0004"
+          ]
+        },
+        {
+          "name": "machine.EQ_NR",
+          "type": "string",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "RB003",
+            "RB004"
+          ]
+        },
+        {
+          "name": "machine.serial",
+          "type": "string",
+          "unique_count": 2,
+          "null_count": 1,
+          "samples": [
+            "SN-5003",
+            "SN-5004"
+          ]
+        },
+        {
+          "name": "job",
+          "type": "string",
+          "unique_count": 13,
+          "null_count": 0,
+          "samples": [
+            "W-1003",
+            "W-1004"
+          ]
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "unique_count": 13,
+          "null_count": 0,
+          "samples": [
+            "27.11.2026 09:10:00 +0100",
+            "27.11.2026 09:15:00 +0100"
+          ]
+        },
+        {
+          "name": "signals.I_ACT",
+          "type": "integer",
+          "unique_count": 6,
+          "null_count": 1,
+          "samples": [
+            "8950",
+            "9000"
+          ]
+        },
+        {
+          "name": "signals.F_ACT",
+          "type": "integer",
+          "unique_count": 3,
+          "null_count": 0,
+          "samples": [
+            "3000",
+            "3050"
+          ]
+        },
+        {
+          "name": "units.I_ACT",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "A"
+          ]
+        },
+        {
+          "name": "units.F_ACT",
+          "type": "string",
+          "unique_count": 1,
+          "null_count": 0,
+          "samples": [
+            "N"
+          ]
+        }
+      ],
+      "candidate_keys": [],
+      "references": [
+        {
+          "source_column": "job",
+          "target_table": "mes_operations",
+          "target_column": "operation_id",
+          "coverage": 0.9231,
+          "matched_values": 12,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.8577
+        },
+        {
+          "source_column": "machine.serial",
+          "target_table": "asset_registry",
+          "target_column": "serial_number",
+          "coverage": 1.0,
+          "matched_values": 2,
+          "cardinality": "many-to-one",
+          "evidence_score": 0.78
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": "machine.EQ_NR",
+          "dependent": "machine.serial",
+          "compared_rows": 13,
+          "excluded_rows": 1,
+          "repeated_groups": 2
+        },
+        {
+          "determinant": "machine.serial",
+          "dependent": "machine.EQ_NR",
+          "compared_rows": 13,
+          "excluded_rows": 1,
+          "repeated_groups": 2
+        },
+        {
+          "determinant": "event_id",
+          "dependent": "machine.EQ_NR",
+          "compared_rows": 14,
+          "excluded_rows": 0,
+          "repeated_groups": 1
+        },
+        {
+          "determinant": "event_id",
+          "dependent": "job",
+          "compared_rows": 14,
+          "excluded_rows": 0,
+          "repeated_groups": 1
+        }
+      ],
+      "omitted_references": 0,
+      "omitted_dependencies": 16
+    }
+  ]
+}

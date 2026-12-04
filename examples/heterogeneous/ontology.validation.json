@@ -1,0 +1,11 @@
+{
+  "triple_count": 93,
+  "warnings": [
+    "Unknown range: hasComponent -> Component",
+    "Unknown subclass reference: Robot -> Asset",
+    "Unknown subclass reference: Machine -> Asset"
+  ],
+  "unresolved": [
+    "The relationship between telemetry data and process specifications is ambiguous."
+  ]
+}
